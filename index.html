@@ -2,29 +2,46 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
-  <title>Calculateur Erlang B</title>
+  <title>Tableau comparatif Erlang B</title>
+  <script>
+    // Fonction Erlang B
+    function erlangB(A, N) {
+      let invB = 1.0;
+      for (let i = 1; i <= N; i++) {
+        invB = 1 + (invB * i / A);
+      }
+      return 1 / invB;
+    }
+
+    // Générer un tableau pour une charge donnée
+    function generateTable(A) {
+      const lignes = [5, 10, 15, 20, 25, 30, 35, 40, 45, 50];
+      let table = <h2>Charge A = ${A} Erlangs</h2>;
+      table += "<table border='1' cellpadding='5'><tr><th>Nombre de lignes</th><th>Probabilité de blocage</th></tr>";
+
+      for (let N of lignes) {
+        let B = erlangB(A, N);
+        table += <tr><td>${N}</td><td>${B.toFixed(4)}</td></tr>;
+      }
+
+      table += "</table>";
+      return table;
+    }
+
+    // Générer tous les tableaux
+    function generateAll() {
+      let content = "";
+      const charges = [10, 20, 30]; // Tu peux ajouter d'autres valeurs ici
+      for (let A of charges) {
+        content += generateTable(A);
+      }
+      document.getElementById("result").innerHTML = content;
+    }
+  </script>
 </head>
-<body>
-  <h1>Tableau comparatif Erlang B</h1>
-  <p>Ce tableau présente des valeurs de probabilité de blocage pour différents nombres de lignes.</p>
-  
-  <table border="1" cellpadding="5" cellspacing="0">
-    <tr>
-      <th>Nombre de lignes</th>
-      <th>Probabilité de blocage</th>
-    </tr>
-    <!-- Première série -->
-    <tr><td>5</td><td>0.12</td></tr>
-    <tr><td>10</td><td>0.25</td></tr>
-    <tr><td>15</td><td>0.38</td></tr>
-    <tr><td>20</td><td>0.45</td></tr>
-    <!-- Deuxième série (valeurs étendues) -->
-    <tr><td>25</td><td>0.52</td></tr>
-    <tr><td>30</td><td>0.58</td></tr>
-    <tr><td>35</td><td>0.63</td></tr>
-    <tr><td>40</td><td>0.67</td></tr>
-    <tr><td>45</td><td>0.71</td></tr>
-    <tr><td>50</td><td>0.74</td></tr>
-  </table>
+<body onload="generateAll()">
+  <h1>Tableaux comparatifs Erlang B</h1>
+  <p>Calcul des probabilités de blocage selon la formule Erlang B pour différentes charges.</p>
+  <div id="result"></div>
 </body>
 </html>
