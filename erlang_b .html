@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Calculateur Erlang B</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 900px;
+            margin: 20px auto;
+            line-height: 1.5;
+        }
+        h1, h2 {
+            color: #1a4b7a;
+        }
+        label {
+            display: block;
+            margin-top: 10px;
+        }
+        input {
+            padding: 5px;
+            margin-top: 5px;
+            width: 200px;
+        }
+        button {
+            margin-top: 15px;
+            padding: 8px 15px;
+            background-color: #1a4b7a;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #163b60;
+        }
+        #resultat {
+            margin-top: 15px;
+            font-weight: bold;
+        }
+        table {
+            border-collapse: collapse;
+            margin-top: 25px;
+            width: 100%;
+        }
+        th, td {
+            border: 1px solid #ccc;
+            padding: 6px 8px;
+            text-align: center;
+        }
+        th {
+            background-color: #f0f4f8;
+        }
+        .note {
+            font-size: 0.9em;
+            color: #555;
+            margin-top: 5px;
+        }
+        .participants {
+            margin-top: 40px;
+            padding: 15px;
+            background-color: #eef4ff;
+            border-left: 4px solid #1a4b7a;
+        }
+        .participants ul {
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Calculateur d'Erlang B</h1>
+
+    <div class="participants">
+        <h2>Participants du projet</h2>
+        <ul>
+            <li>Jessica (Administration Sécurité Réseau)</li>
+            <li>— Ajouter ici les autres noms si vous êtes plusieurs —</li>
+        </ul>
+    </div>
+
+    <p>
+        Ce site calcule la probabilité de blocage Erlang B à partir du trafic offert (en Erlangs)
+        et du nombre de circuits. La formule utilisée est :
+        <br>
+        <code>B(A, m) = (A^m / m!) / Σ (A^k / k!) pour k = 0 à m</code>
+    </p>
+
+    <h2>Calcul automatique</h2>
+
+    <label for="trafic">Trafic offert A (en Erlangs) :</label>
+    <input type="number" id="trafic" step="0.01" min="0" value="10">
+
+    <label for="circuits">Nombre de circuits m :</label>
+    <input type="number" id="circuits" step="1" min="1" value="15">
+
+    <button onclick="calculerErlangB()">Calculer Erlang B</button>
+
+    <div id="resultat"></div>
+
+    <p class="note">
+        Remarque : le résultat est une probabilité (par exemple 0,02 = 2 % d'appels bloqués).
+    </p>
+
+    <h2>Tableau de valeurs d'Erlang B (référence cours)</h2>
+    <p class="note">
+        Tu peux remplir ce tableau avec les valeurs de ton poly / tableau d'Erlang B
+        pour que ton professeur puisse comparer.
+    </p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Trafic A (Erlangs)</th>
+                <th>Nombre de circuits m</th>
+                <th>Erlang B (tableau cours)</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>5</td>
+                <td>10</td>
+                <td>0,012</td>
+            </tr>
+            <tr>
+                <td>10</td>
+                <td>15</td>
+                <td>0,025</td>
+            </tr>
+            <tr>
+                <td>12</td>
+                <td>18</td>
+                <td>0,020</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <script>
+        function factorielle(n) {
+            if (n === 0 || n === 1) return 1;
+            let res = 1;
+            for (let i = 2; i <= n; i++) {
+                res *= i;
+            }
+            return res;
+        }
+
+        function erlangB(A, m) {
+            let numerateur = Math.pow(A, m) / factorielle(m);
+            let denominateur = 0;
+            for (let k = 0; k <= m; k++) {
+                denominateur += Math.pow(A, k) / factorielle(k);
+            }
+            return numerateur / denominateur;
+        }
+
+        function calculerErlangB() {
+            const A = parseFloat(document.getElementById('trafic').value);
+            const m = parseInt(document.getElementById('circuits').value, 10);
+
+            if (isNaN(A) || isNaN(m) || A < 0 || m < 1) {
+                document.getElementById('resultat').textContent =
+                    "Veuillez entrer des valeurs valides pour A et m.";
+                return;
+            }
+
+            const B = erlangB(A, m);
+            const pourcentage = (B * 100).toFixed(3);
+
+            document.getElementById('resultat').textContent =
+                "Probabilité de blocage B(A, m) = " + B.toFixed(6) +
+                " (" + pourcentage + " % d'appels bloqués)";
+        }
+    </script>
+
+</body>
+</html>
